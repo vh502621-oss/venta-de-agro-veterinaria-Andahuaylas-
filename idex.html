@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quesísimo - Experiencia Visual y Nutricional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #F9F7F2;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4, h5, .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1452195100486-9cc805987862?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .cheese-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .cheese-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(180, 140, 60, 0.15);
+        }
+
+        .image-gallery-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-slide {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .category-pill {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-pill.active {
+            background-color: #8B5E3C;
+            color: white;
+            border-color: #8B5E3C;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-logo {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col min-h-screen">
+
+    <!-- Navegación -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-stone-200">
+        <div class="container mx-auto px-4 py-2 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <!-- Logo del Usuario -->
+                <img src="logo.jpg" alt="Logo Quesísimo" class="nav-logo rounded-lg shadow-sm" onerror="this.src='https://via.placeholder.com/150?text=Quesisimo'">
+                <div>
+                    <h1 class="text-xl font-bold text-[#8B5E3C] leading-none">Quesísimo</h1>
+                    <span class="text-[9px] uppercase tracking-widest text-stone-400 font-bold">Esencia de los Andes</span>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-widest text-stone-500">
+                <a href="#fichas" class="hover:text-[#8B5E3C] transition">Catálogo</a>
+                <a href="#beneficios" class="hover:text-[#8B5E3C] transition">Nutrición</a>
+                <a href="#contacto" class="hover:text-[#8B5E3C] transition">Contacto</a>
+            </div>
+
+            <a href="https://wa.me/51951460371" target="_blank" class="bg-[#8B5E3C] text-white px-6 py-2.5 rounded-full text-xs font-bold shadow-lg hover:bg-[#6F4A30] transition flex items-center gap-2">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+        </div>
+    </nav>
+
+    <!-- Sección Hero -->
+    <header class="hero-bg py-32 px-4 text-center text-white">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-5xl md:text-7xl font-bold mb-6 drop-shadow-lg italic">Pureza Artesanal</h2>
+            <p class="text-lg md:text-2xl mb-8 italic font-light text-stone-100">“Sin procesos industriales, solo leche pura y tradición.”</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                 <div class="bg-black/20 backdrop-blur-md px-6 py-4 rounded-2xl border border-white/20 flex flex-col items-center">
+                    <span class="text-xl font-bold">100% Orgánico</span>
+                    <span class="text-[9px] uppercase tracking-widest">Leche de Pastoreo</span>
+                 </div>
+                 <div class="bg-black/20 backdrop-blur-md px-6 py-4 rounded-2xl border border-white/20 flex flex-col items-center">
+                    <span class="text-xl font-bold">Corte Manual</span>
+                    <span class="text-[9px] uppercase tracking-widest">Artesanía Pura</span>
+                 </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filtros de Categoría -->
+    <section class="bg-[#FDFCF8] py-12 border-b border-stone-100">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-[10px] uppercase font-bold text-stone-400 tracking-[0.4em] mb-6">Selección por Maduración</p>
+            <div class="flex justify-center gap-4 overflow-x-auto pb-4 no-scrollbar">
+                <button onclick="filterSelection('all', this)" class="category-pill active px-8 py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-600">Todos</button>
+                <button onclick="filterSelection('fresco', this)" class="category-pill px-8 py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-600">Frescos</button>
+                <button onclick="filterSelection('semiduro', this)" class="category-pill px-8 py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-600">Semiduros</button>
+                <button onclick="filterSelection('maduro', this)" class="category-pill px-8 py-2.5 rounded-xl border border-stone-200 text-sm font-bold text-stone-600">Maduros</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo de Productos -->
+    <main id="fichas" class="container mx-auto px-4 py-16 flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12" id="cheeseGrid">
+            <!-- Cargado por JavaScript -->
+        </div>
+
+        <!-- Beneficios Nutricionales -->
+        <section id="beneficios" class="mt-32 py-24 bg-stone-100 rounded-[4rem] border border-stone-200">
+            <div class="container mx-auto px-8 text-center">
+                <h3 class="text-4xl font-bold text-stone-900 mb-6 italic">Bondades de la Tierra</h3>
+                <p class="text-stone-600 mb-16 max-w-2xl mx-auto text-lg leading-relaxed">Nuestra producción respeta los tiempos de la naturaleza, resultando en un alimento vivo y lleno de nutrientes esenciales.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <div class="bg-white p-12 rounded-3xl shadow-sm border border-stone-200 group hover:bg-[#8B5E3C] transition-all duration-500">
+                        <i class="fas fa-seedling text-4xl text-[#8B5E3C] mb-6 group-hover:text-white"></i>
+                        <h5 class="text-xl font-bold mb-4 group-hover:text-white">Origen Noble</h5>
+                        <p class="text-sm text-stone-500 leading-relaxed group-hover:text-stone-100">Leche de vacas alimentadas solo con pastos naturales de altura.</p>
+                    </div>
+                    <div class="bg-white p-12 rounded-3xl shadow-sm border border-stone-200 group hover:bg-[#8B5E3C] transition-all duration-500">
+                        <i class="fas fa-hand-holding-heart text-4xl text-[#8B5E3C] mb-6 group-hover:text-white"></i>
+                        <h5 class="text-xl font-bold mb-4 group-hover:text-white">Hecho a Mano</h5>
+                        <p class="text-sm text-stone-500 leading-relaxed group-hover:text-stone-100">Cada molde es prensado manualmente siguiendo técnicas ancestrales.</p>
+                    </div>
+                    <div class="bg-white p-12 rounded-3xl shadow-sm border border-stone-200 group hover:bg-[#8B5E3C] transition-all duration-500">
+                        <i class="fas fa-leaf text-4xl text-[#8B5E3C] mb-6 group-hover:text-white"></i>
+                        <h5 class="text-xl font-bold mb-4 group-hover:text-white">Libre de Químicos</h5>
+                        <p class="text-sm text-stone-500 leading-relaxed group-hover:text-stone-100">Sin conservantes ni colorantes artificiales. 100% natural.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto y Pedidos -->
+        <section id="contacto" class="mt-32 bg-stone-900 text-white rounded-[4rem] overflow-hidden shadow-2xl">
+            <div class="flex flex-col lg:flex-row">
+                <div class="lg:w-2/3 p-12 lg:p-24">
+                    <h4 class="text-4xl font-bold mb-8 italic">Del campo a tu hogar</h4>
+                    <p class="text-stone-400 mb-12 text-lg">Llevamos la frescura de los Andes directamente a tu mesa con entregas programadas en todo Lima.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div class="flex items-center gap-6">
+                            <div class="w-14 h-14 bg-green-600/20 rounded-2xl flex items-center justify-center">
+                                <i class="fab fa-whatsapp text-2xl text-green-500"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] uppercase font-bold text-stone-500">Atención Personal</p>
+                                <a href="https://wa.me/51951460371" class="text-xl font-bold hover:text-[#C4A484] transition">951 460 371</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/3 p-12 lg:p-24 bg-[#8B5E3C] flex flex-col items-center justify-center text-center">
+                    <div class="bg-white p-6 rounded-3xl shadow-2xl mb-6">
+                         <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://wa.me/51951460371" alt="QR Quesísimo" class="w-40 h-40">
+                    </div>
+                    <span class="text-stone-900 font-black uppercase tracking-widest text-xs">Escanea el Sabor Real</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white py-16 border-t border-stone-100">
+        <div class="container mx-auto px-4 text-center flex flex-col items-center">
+            <img src="logo.jpg" alt="Logo Footer" class="h-16 mb-6 opacity-80" onerror="this.style.display='none'">
+            <h4 class="text-2xl font-bold text-stone-900 italic mb-2">Quesísimo</h4>
+            <div class="text-[10px] text-stone-400 tracking-[0.3em] uppercase font-bold">
+                Cajamarca | Puno | Arequipa | Ayacucho
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const cheeseData = [
+            { 
+                id: 3, name: "Queso Paria", cat: "semiduro", price: "32.00", 
+                uses: "Clásico en pastel de papa, rocoto relleno o frito.", 
+                pair: "Café de chanchamayo o chicha de jora.",
+                nutrition: "Prensado manual que mantiene la densidad del calcio.",
+                desc: "Rústico y firme, el favorito de la sierra sur por su capacidad de fundido.", 
+                imgs: [
+                    "descarga.jpg", 
+                    "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1634487355668-f9523000631e?auto=format&fit=crop&w=600&q=80"
+                ]
+            },
+            { 
+                id: 1, name: "Queso Andino", cat: "fresco", price: "22.00", 
+                uses: "Ideal con choclo tierno o en ensaladas frescas.", 
+                pair: "Frutos secos o miel de abeja.",
+                nutrition: "Bajo en sal, conservando la pureza de la leche fresca.",
+                desc: "Textura elástica y suave, como la brisa de los valles interandinos.", 
+                imgs: [
+                    "https://images.unsplash.com/photo-1559561853-08451507cbe7?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1528750955925-53f47e2ef322?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1624806992066-5ffcf7ca186b?auto=format&fit=crop&w=600&q=80"
+                ]
+            },
+            { 
+                id: 4, name: "Queso Mantecoso", cat: "fresco", price: "26.50", 
+                uses: "Perfecto para untar en pan de leña o galletas de agua.", 
+                pair: "Un chocolate caliente artesanal.",
+                nutrition: "Cremas naturales ricas en omega-3 de pasturas.",
+                desc: "Mantecoso cajamarquino, suave como la seda y de sabor profundo.", 
+                imgs: [
+                    "https://images.unsplash.com/photo-1510629954389-c1e0da47d4ec?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1596135650201-851638bd1d9c?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1552767059-ce182ead6c1b?auto=format&fit=crop&w=600&q=80"
+                ]
+            },
+            { 
+                id: 11, name: "Queso Maduro", cat: "maduro", price: "55.00", 
+                uses: "Tablas de cata, rallado sobre pastas de granos andinos.", 
+                pair: "Vino tinto joven o pisco puro.",
+                nutrition: "Proceso de maduración lento que facilita la digestión.",
+                desc: "Madurado en bodega bajo condiciones naturales por 6 meses.", 
+                imgs: [
+                    "https://images.unsplash.com/photo-1452195100486-9cc805987862?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1627308003450-421712a43922?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1534766324548-52213e4b7b25?auto=format&fit=crop&w=600&q=80"
+                ]
+            }
+        ];
+
+        function changeImage(cheeseId, index) {
+            const slide = document.getElementById(`slide-${cheeseId}`);
+            if (slide) {
+                slide.style.transform = `translateX(-${index * 100}%)`;
+                const dots = document.querySelectorAll(`.dot-${cheeseId}`);
+                dots.forEach(d => d.classList.remove('bg-[#8B5E3C]'));
+                if (dots[index]) dots[index].classList.add('bg-[#8B5E3C]');
+            }
+        }
+
+        function renderCheeses(category = 'all') {
+            const grid = document.getElementById('cheeseGrid');
+            grid.innerHTML = '';
+            const filtered = category === 'all' ? cheeseData : cheeseData.filter(c => c.cat === category);
+
+            filtered.forEach(c => {
+                const dots = c.imgs.map((_, i) => 
+                    `<button onclick="changeImage(${c.id}, ${i})" class="dot-${c.id} w-1.5 h-1.5 rounded-full bg-stone-300 transition ${i === 0 ? 'bg-[#8B5E3C]' : ''}"></button>`
+                ).join('');
+
+                const images = c.imgs.map(imgUrl => 
+                    `<img src="${imgUrl}" alt="${c.name}" class="w-full h-full object-cover flex-shrink-0" onerror="this.src='https://images.unsplash.com/photo-1452195100486-9cc805987862?auto=format&fit=crop&w=600&q=80'">`
+                ).join('');
+
+                grid.innerHTML += `
+                    <div class="cheese-card bg-white rounded-[2.5rem] overflow-hidden border border-stone-200 flex flex-col md:flex-row shadow-sm">
+                        <div class="md:w-5/12 relative h-80 md:h-auto image-gallery-container bg-stone-50">
+                            <div id="slide-${c.id}" class="image-slide flex h-full w-full">
+                                ${images}
+                            </div>
+                            <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex gap-3 z-10">
+                                ${dots}
+                            </div>
+                            <div class="absolute top-6 left-6 bg-[#8B5E3C] text-white text-[10px] px-4 py-1.5 rounded-full font-black uppercase tracking-widest shadow-lg">
+                                S/ ${c.price} KG
+                            </div>
+                        </div>
+
+                        <div class="md:w-7/12 p-10 flex flex-col">
+                            <h4 class="text-3xl font-bold text-stone-900 leading-tight mb-1 italic">${c.name}</h4>
+                            <span class="text-[9px] text-[#8B5E3C] font-bold uppercase tracking-widest mb-4">Artesanal / ${c.cat}</span>
+                            
+                            <p class="text-sm text-stone-500 mb-6 font-medium leading-relaxed">"${c.desc}"</p>
+
+                            <div class="space-y-4 flex-grow mb-8">
+                                <div class="bg-stone-50 p-5 rounded-2xl border border-stone-100">
+                                    <p class="text-[9px] font-bold text-stone-400 uppercase tracking-widest mb-2">Origen y Nutrición</p>
+                                    <p class="text-xs text-stone-700 leading-relaxed font-semibold"><i class="fas fa-check-circle text-green-600 mr-2"></i>${c.nutrition}</p>
+                                </div>
+                                <div class="px-2">
+                                    <p class="text-[9px] font-bold text-stone-400 uppercase mb-2 tracking-widest">Sugerencia de uso</p>
+                                    <p class="text-xs text-stone-600 italic">${c.uses}</p>
+                                </div>
+                            </div>
+
+                            <a href="https://wa.me/51951460371?text=Hola!%20Deseo%20pedir%20el%20${encodeURIComponent(c.name)}%20de%20calidad%20natural." target="_blank" class="w-full bg-stone-900 text-white py-4 rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] transition hover:bg-[#8B5E3C] flex items-center justify-center gap-3 shadow-md">
+                                <i class="fab fa-whatsapp text-lg"></i> Solicitar Pedido
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterSelection(cat, btn) {
+            document.querySelectorAll('.category-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderCheeses(cat);
+        }
+
+        renderCheeses();
+    </script>
+</body>
+</html>
